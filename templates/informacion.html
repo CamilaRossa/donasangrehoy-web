@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load formato_texto %}
+
+{% block title %}Información sobre donación - DonaSangreHOY{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Información sobre donación de sangre</h1>
+    <p>Todo lo que necesitás saber antes de donar.</p>
+</div>
+
+{% if contenido %}
+<div class="info-grid">
+    <div class="info-card info-card--claro">
+        <div class="info-card__header">
+            <i class="ti ti-users"></i>
+            <h2>{{ contenido.titulo_requisitos }}</h2>
+        </div>
+        {{ contenido.texto_requisitos|texto_formateado }}
+    </div>
+
+    <div class="info-card info-card--gris">
+        <div class="info-card__header">
+            <i class="ti ti-list-check"></i>
+            <h2>{{ contenido.titulo_proceso }}</h2>
+        </div>
+        {{ contenido.texto_proceso|texto_formateado }}
+    </div>
+</div>
+
+<div class="info-card info-card--rojo" style="margin-top:1.25rem;">
+    <div class="info-card__header">
+        <i class="ti ti-map-pin"></i>
+        <h2>{{ contenido.titulo_donde }}</h2>
+    </div>
+    {{ contenido.texto_donde|texto_formateado }}
+
+    {% if puntos_donacion %}
+    <div class="mapas-grid">
+        {% for punto in puntos_donacion %}
+        <div class="mapa-item">
+            <h3>{{ punto.nombre }}</h3>
+            <p style="font-size:0.9rem; margin-bottom:0.5rem;">{{ punto.direccion }}</p>
+            <iframe
+                src="https://www.google.com/maps?q={{ punto.direccion|urlencode }}, Rafaela, Santa Fe&output=embed"
+                width="100%" height="220" style="border:0; border-radius: var(--radio);"
+                allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+<div class="info-grid" style="margin-top:1.25rem;">
+    <div class="info-card info-card--claro">
+        <div class="info-card__header">
+            <i class="ti ti-heart"></i>
+            <h2>{{ contenido.titulo_importancia }}</h2>
+        </div>
+        {{ contenido.texto_importancia|texto_formateado }}
+    </div>
+
+    <div class="info-card info-card--oscuro">
+        <div class="info-card__header">
+            <i class="ti ti-help-circle"></i>
+            <h2>{{ contenido.titulo_mitos }}</h2>
+        </div>
+        {{ contenido.texto_mitos|texto_formateado }}
+    </div>
+</div>
+
+{% else %}
+<div class="empty-state">
+    <div class="empty-state__icon">📋</div>
+    <p>El contenido de esta página todavía no fue cargado.</p>
+</div>
+{% endif %}
+
+{% if contenido.titulo_recursos %}
+<div class="info-card info-card--neutro" style="margin-top:1.25rem; text-align:center;">
+    <div class="info-card__header" style="justify-content:center;">
+        <i class="ti ti-external-link"></i>
+        <h2>{{ contenido.titulo_recursos }}</h2>
+    </div>
+    {% if contenido.texto_recursos %}
+        {{ contenido.texto_recursos|texto_formateado }}
+    {% endif %}
+    <div class="btn-group" style="justify-content:center; margin-top:1rem;">
+        {% if contenido.link1_url %}
+            <a href="{{ contenido.link1_url }}" target="_blank" class="btn btn-secundario">{{ contenido.link1_texto }}</a>
+        {% endif %}
+        {% if contenido.link2_url %}
+            <a href="{{ contenido.link2_url }}" target="_blank" class="btn btn-secundario">{{ contenido.link2_texto }}</a>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
+<div style="text-align:center; margin-top:2rem;">
+    <a href="/busquedas/" class="btn btn-primario">Ver búsquedas activas</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="max-width: 900px; margin: 0 auto; padding: 2rem 1rem;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+    <h1>Carrusel de imágenes</h1>
+    <a href="{% url 'agregar_imagen_carrusel' %}" class="btn btn-primario">+ Agregar imagen</a>
+  </div>
+
+  {% if imagenes %}
+    {% for img in imagenes %}
+      <div class="card">
+        <div class="card__header">
+          <div style="display:flex; gap:1rem; align-items:center;">
+            {% if img.url_youtube %}
+         <div style="width:100px; height:60px; background:#000; border-radius:6px; display:flex; align-items:center; justify-content:center; color:#fff; font-size:0.75rem;">▶ Video</div>
+            {% elif img.imagen %}
+                <img src="{{ img.imagen.url }}" alt="{{ img.titulo }}" style="width:100px; height:60px; object-fit:cover; border-radius:6px;">
+            {% else %}
+        <div style="width:100px; height:60px; background:#eee; border-radius:6px;"></div>
+            {% endif %}
+            <div>
+              <h3>{{ img.titulo|default:"Sin título" }}</h3>
+              <p style="margin:0; font-size:0.85rem;">Orden: {{ img.orden }} · {% if img.activa %}Activa{% else %}Inactiva{% endif %}</p>
+            </div>
+          </div>
+          <div class="btn-group">
+            <a href="{% url 'editar_imagen_carrusel' img.id %}" class="btn btn-secundario btn-sm">Editar</a>
+            <a href="{% url 'eliminar_imagen_carrusel' img.id %}" class="btn btn-peligro btn-sm">Eliminar</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state">
+      <p>Todavía no hay imágenes en el carrusel.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

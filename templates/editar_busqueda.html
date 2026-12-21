@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar búsqueda - DonaSangreHOY{% endblock %}
+
+{% block content %}
+<div class="form-card" style="max-width:680px;">
+    <h1>Editar búsqueda</h1>
+
+    <form id="form-editar" method="post" onsubmit="return validarEnvio()">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="button" class="btn btn-primario" onclick="document.getElementById('modal-guardar').style.display='flex'">Guardar cambios</button>
+    </form>
+
+    {% if busqueda.activa %}
+    <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--gris-borde);">
+        <p style="font-size:0.9rem; margin-bottom:0.75rem; color:var(--gris-medio);">
+            ¿La búsqueda ya fue resuelta? Podés cerrarla para que no aparezca más en el listado.
+        </p>
+        <form id="form-cerrar" method="post" action="/busquedas/{{ busqueda.id }}/cerrar/">
+            {% csrf_token %}
+            <button type="button" class="btn btn-peligro" onclick="document.getElementById('modal-cerrar').style.display='flex'">Cerrar búsqueda</button>
+        </form>
+    </div>
+    {% else %}
+    <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--gris-borde);">
+        <p style="font-size:0.9rem; margin-bottom:0.75rem; color:var(--gris-medio);">
+            Esta búsqueda está cerrada. Si ya no la necesitás, podés eliminarla definitivamente.
+        </p>
+        <form id="form-eliminar" method="post" action="/busquedas/{{ busqueda.id }}/eliminar/">
+            {% csrf_token %}
+            <button type="button" class="btn btn-peligro" onclick="document.getElementById('modal-eliminar').style.display='flex'">Eliminar búsqueda</button>
+        </form>
+    </div>
+    {% endif %}
+
+    <div class="form-footer" style="margin-top:1rem;">
+        <a href="/perfil/" class="btn btn-secundario btn-sm">Volver al perfil</a>
+    </div>
+</div>
+
+<!-- modal guardar cambios -->
+<div id="modal-guardar" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:999; align-items:center; justify-content:center;">
+    <div class="card" style="max-width:400px; width:90%; text-align:center;">
+        <p style="font-size:1rem; margin-bottom:1.25rem;">¿Realmente querés guardar los cambios?</p>
+        <div class="btn-group" style="justify-content:center;">
+            <button type="button" class="btn btn-peligro" onclick="document.getElementById('modal-guardar').style.display='none'">Cancelar</button>
+            <button type="button" class="btn btn-primario" onclick="confirmado=true; document.getElementById('form-editar').submit()">Confirmar</button>
+        </div>
+    </div>
+</div>
+
+<!-- modal cerrar búsqueda -->
+<div id="modal-cerrar" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:999; align-items:center; justify-content:center;">
+    <div class="card" style="max-width:400px; width:90%; text-align:center;">
+        <p style="font-size:1rem; margin-bottom:1.25rem;">¿Realmente querés cerrar esta búsqueda? Ya no aparecerá en el listado de búsquedas activas.</p>
+        <div class="btn-group" style="justify-content:center;">
+            <button type="button" class="btn btn-secundario" onclick="document.getElementById('modal-cerrar').style.display='none'">Cancelar</button>
+            <button type="submit" form="form-cerrar" class="btn btn-peligro">Confirmar</button>
+        </div>
+    </div>
+</div>
+
+<!-- modal eliminar búsqueda -->
+<div id="modal-eliminar" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:999; align-items:center; justify-content:center;">
+    <div class="card" style="max-width:400px; width:90%; text-align:center;">
+        <p style="font-size:1rem; margin-bottom:1.25rem;">¿Estás segura de que querés eliminar esta búsqueda? Esta acción no se puede deshacer.</p>
+        <div class="btn-group" style="justify-content:center;">
+            <button type="button" class="btn btn-secundario" onclick="document.getElementById('modal-eliminar').style.display='none'">Cancelar</button>
+            <button type="submit" form="form-eliminar" class="btn btn-peligro">Eliminar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+var confirmado = false;
+
+function validarEnvio() {
+    if (confirmado) return true;
+    document.getElementById('modal-guardar').style.display = 'flex';
+    return false;
+}
+</script>
+{% endblock %}

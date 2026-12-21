@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="max-width: 900px; margin: 0 auto; padding: 2rem 1rem;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+    <h1>Puntos de donación</h1>
+    <a href="{% url 'agregar_punto_donacion' %}" class="btn btn-primario">+ Agregar punto</a>
+  </div>
+
+  {% if puntos %}
+    {% for punto in puntos %}
+      <div class="card">
+        <div class="card__header">
+          <div>
+            <h3>{{ punto.nombre }}</h3>
+            <p style="margin:0; font-size:0.85rem;">{{ punto.direccion }} · Orden: {{ punto.orden }} · {% if punto.activo %}Activo{% else %}Inactivo{% endif %}</p>
+          </div>
+          <div class="btn-group">
+            <a href="{% url 'editar_punto_donacion' punto.id %}" class="btn btn-secundario btn-sm">Editar</a>
+            <a href="{% url 'eliminar_punto_donacion' punto.id %}" class="btn btn-peligro btn-sm">Eliminar</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state">
+      <p>Todavía no hay puntos de donación cargados.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

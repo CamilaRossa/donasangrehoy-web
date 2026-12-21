@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% block title %}Mi perfil - DonaSangreHOY{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Mi perfil</h1>
+</div>
+
+<div class="perfil-grid">
+    <!-- datos personales -->
+    <div class="card">
+        <h2 style="margin-bottom:1rem;">Datos personales</h2>
+        <div class="perfil-datos">
+            <div class="perfil-dato">
+                <strong>Usuario</strong>
+                <span>{{ user.username }}</span>
+            </div>
+            <div class="perfil-dato">
+                <strong>Email</strong>
+                <span>{{ user.email }}</span>
+            </div>
+            <div class="perfil-dato">
+                <strong>Teléfono</strong>
+                <span>{{ user.telefono|default:"—" }}</span>
+            </div>
+            <div class="perfil-dato">
+                <strong>Localidad</strong>
+                <span>{{ user.localidad|default:"—" }}</span>
+            </div>
+            <div class="perfil-dato">
+                <strong>Grupo sanguíneo</strong>
+                <span>
+                    {% if user.grupo_sanguineo %}
+                        <span class="badge-grupo" style="font-size:0.8rem; padding:0.15rem 0.6rem;">{{ user.grupo_sanguineo }}</span>
+                    {% else %}
+                        —
+                    {% endif %}
+                </span>
+            </div>
+            <div class="perfil-dato">
+                <strong>Donante</strong>
+                <span>{% if user.es_donante %}✅ Sí{% else %}No{% endif %}</span>
+            </div>
+        </div>
+
+        <div style="margin-top:1.5rem;">
+            <a href="/perfil/editar/" class="btn btn-secundario btn-sm">Editar perfil</a>
+            {% if user.es_donante %}
+                <button type="button" class="btn btn-primario btn-sm" onclick="document.getElementById('modal-donacion').style.display='flex'">
+                    {% if user.ultima_donacion %}Modificar mi última donación{% else %}Ya doné{% endif %}
+                </button>
+            {% endif %}
+        </div>
+
+        {% if user.ultima_donacion %}
+        <p style="margin-top:1rem; font-size:0.9rem; color:var(--gris-medio);">
+            Última donación registrada: <strong>{{ user.ultima_donacion|date:"d/m/Y" }}</strong>
+        </p>
+        {% endif %}
+
+        <div id="modal-donacion" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:999; align-items:center; justify-content:center;">
+            <div class="card" style="max-width:400px; width:90%; text-align:center;">
+                <p style="font-size:1rem; margin-bottom:0.5rem;"><strong>Registrar donación de sangre</strong></p>
+                <p style="font-size:0.85rem; color:var(--gris-medio); margin-bottom:1rem;">Indicá la fecha en la que donaste. No vas a recibir alertas durante los siguientes 3 meses.</p>
+                <form method="post" action="/perfil/registrar-donacion/">
+                    {% csrf_token %}
+                    <input type="date" name="fecha_donacion" value="{{ user.ultima_donacion|date:'Y-m-d' }}" style="width:100%; padding:0.55rem 0.75rem; border:1.5px solid var(--gris-borde); border-radius:var(--radio); font-size:0.95rem; margin-bottom:1rem;">
+                    <div class="btn-group" style="justify-content:center;">
+                        <button type="button" class="btn btn-secundario" onclick="document.getElementById('modal-donacion').style.display='none'">Cancelar</button>
+                        <button type="submit" class="btn btn-primario">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- mis búsquedas -->
+    <div>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem;">
+            <h2>Mis búsquedas</h2>
+            <a href="/busquedas/nueva/" class="btn btn-primario btn-sm">+ Nueva búsqueda</a>
+        </div>
+
+        {% if mis_busquedas %}
+            {% for busqueda in mis_busquedas %}
+            <div class="card" style="margin-bottom:0.75rem;">
+                <div class="card__header">
+                    <div>
+                        <h3>{{ busqueda.titulo }}</h3>
+                    </div>
+                    <span class="badge-estado {% if busqueda.activa %}badge-estado--activa{% else %}badge-estado--cerrada{% endif %}">
+                        {% if busqueda.activa %}En curso{% else %}Cerrada{% endif %}
+                    </span>
+                </div>
+                <a href="/busquedas/{{ busqueda.id }}/editar/" class="btn btn-secundario btn-sm">Editar</a>
+                {% if not busqueda.activa %}
+                    <button type="button" class="btn btn-peligro btn-sm" onclick="document.getElementById('modal-eliminar-{{ busqueda.id }}').style.display='flex'">Eliminar</button>
+                    <div id="modal-eliminar-{{ busqueda.id }}" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:999; align-items:center; justify-content:center;">
+                        <div class="card" style="max-width:400px; width:90%; text-align:center;">
+                            <p style="font-size:1rem; margin-bottom:1.25rem;">¿Realmente quieres eliminar esta búsqueda? Esta acción no se puede deshacer.</p>
+                            <div class="btn-group" style="justify-content:center;">
+                                <button type="button" class="btn btn-secundario" onclick="document.getElementById('modal-eliminar-{{ busqueda.id }}').style.display='none'">Cancelar</button>
+                                <form method="post" action="/busquedas/{{ busqueda.id }}/eliminar/" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-peligro">Eliminar</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="card">
+                <div class="empty-state" style="padding:1.5rem 1rem;">
+                    <div class="empty-state__icon">📋</div>
+                    <p>No hay búsquedas publicadas.</p>
+                    <a href="/busquedas/nueva/" class="btn btn-primario btn-sm">Publicar búsqueda</a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

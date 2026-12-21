@@ -1,0 +1,681 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}DonaSangreHOY{% endblock %}</title>
+    <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+    <link rel="alternate icon" href="{% static 'img/favicon.ico' %}">
+    <link rel="apple-touch-icon" href="{% static 'img/icon_180.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
+    <style>
+        /* ── Variables ─────────────────────────────────────────── */
+        :root {
+            --rojo:        #B82A2A;
+            --rojo-oscuro: #8C1F1F;
+            --rojo-claro:  #F7ECEC;
+            --gris-oscuro: #1C1C1C;
+            --gris-medio:  #555555;
+            --gris-borde:  #DEDEDE;
+            --gris-fondo:  #F5F5F3;
+            --blanco:      #FFFFFF;
+            --fuente-titulo: 'DM Serif Display', Georgia, serif;
+            --fuente-cuerpo: 'DM Sans', system-ui, sans-serif;
+            --radio:       6px;
+            --sombra:      0 2px 12px rgba(0,0,0,0.08);
+            --transicion:  0.2s ease;
+        }
+
+        /* ── Reset ─────────────────────────────────────────────── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--fuente-cuerpo);
+            font-size: 16px;
+            color: var(--gris-oscuro);
+            background: var(--gris-fondo);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+        }
+        img { max-width: 100%; display: block; }
+        a { color: var(--rojo); text-decoration: none; transition: color var(--transicion); }
+        a:hover { color: var(--rojo-oscuro); text-decoration: underline; }
+
+        /* ── Navbar ────────────────────────────────────────────── */
+        .navbar {
+            background: var(--blanco);
+            border-bottom: 3px solid var(--rojo);
+            box-shadow: var(--sombra);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar__inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .navbar__logo {
+            font-family: var(--fuente-titulo);
+            font-size: 1.35rem;
+            color: var(--rojo);
+            text-decoration: none;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .navbar__logo::before {
+            content: '🩸';
+            font-size: 1.1rem;
+        }
+        .navbar__logo:hover { text-decoration: none; color: var(--rojo-oscuro); }
+
+        /* Hamburger */
+        .navbar__toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.25rem;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .navbar__toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--gris-oscuro);
+            border-radius: 2px;
+            transition: var(--transicion);
+        }
+
+        .navbar__links {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            list-style: none;
+        }
+        .navbar__links a {
+            color: var(--gris-oscuro);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.4rem 0.75rem;
+            border-radius: var(--radio);
+            transition: background var(--transicion), color var(--transicion);
+            white-space: nowrap;
+        }
+        .navbar__links a:hover {
+            background: var(--rojo-claro);
+            color: var(--rojo);
+            text-decoration: none;
+        }
+        .navbar__links .btn-nav {
+            background: var(--rojo);
+            color: var(--blanco) !important;
+            padding: 0.4rem 1rem;
+        }
+        .navbar__links .btn-nav:hover {
+            background: var(--rojo-oscuro) !important;
+            color: var(--blanco) !important;
+        }
+
+        /* ── Layout principal ──────────────────────────────────── */
+        main {
+            flex: 1;
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 3rem;
+        }
+
+        /* ── Footer ────────────────────────────────────────────── */
+        footer {
+            background: var(--gris-oscuro);
+            color: #aaa;
+            text-align: center;
+            padding: 1.25rem;
+            font-size: 0.85rem;
+        }
+        footer strong { color: var(--blanco); }
+
+        /* ── Tipografía ────────────────────────────────────────── */
+        h1 {
+            font-family: var(--fuente-titulo);
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+            color: var(--gris-oscuro);
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+        h2 {
+            font-family: var(--fuente-titulo);
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            color: var(--gris-oscuro);
+            margin-bottom: 0.4rem;
+        }
+        h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gris-oscuro);
+            margin-bottom: 0.3rem;
+        }
+        p { margin-bottom: 0.75rem; color: var(--gris-medio); }
+
+        /* ── Página header ─────────────────────────────────────── */
+        .page-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--gris-borde);
+        }
+        .page-header p { font-size: 1rem; margin-bottom: 0; }
+
+        /* ── Tarjetas ──────────────────────────────────────────── */
+        .card {
+            background: var(--blanco);
+            border: 1px solid var(--gris-borde);
+            border-radius: var(--radio);
+            padding: 1.5rem;
+            box-shadow: var(--sombra);
+            transition: box-shadow var(--transicion);
+        }
+        .card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.12); }
+        .card + .card { margin-top: 1.25rem; }
+
+        .card__header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .card__body p { margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .card__body p:last-child { margin-bottom: 0; }
+        .card__footer {
+            margin-top: 1rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--gris-borde);
+        }
+
+        /* Badge grupo sanguíneo */
+        .badge-grupo {
+            display: inline-block;
+            background: var(--rojo);
+            color: var(--blanco);
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        /* Badge estado */
+        .badge-estado {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+        }
+        .badge-estado--activa { background: #E8F5E9; color: #2E7D32; }
+        .badge-estado--cerrada { background: #EEEEEE; color: #757575; }
+
+        /* ── Botones ───────────────────────────────────────────── */
+        .btn {
+            display: inline-block;
+            font-family: var(--fuente-cuerpo);
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 0.55rem 1.25rem;
+            border-radius: var(--radio);
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: background var(--transicion), color var(--transicion), border-color var(--transicion);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .btn-primario {
+            background: var(--rojo);
+            color: var(--blanco);
+            border-color: var(--rojo);
+        }
+        .btn-primario:hover {
+            background: var(--rojo-oscuro);
+            border-color: var(--rojo-oscuro);
+            color: var(--blanco);
+            text-decoration: none;
+        }
+        .btn-secundario {
+            background: transparent;
+            color: var(--rojo);
+            border-color: var(--rojo);
+        }
+        .btn-secundario:hover {
+            background: var(--rojo-claro);
+            color: var(--rojo-oscuro);
+            text-decoration: none;
+        }
+        .btn-peligro {
+            background: transparent;
+            color: #888;
+            border-color: #ccc;
+        }
+        .btn-peligro:hover {
+            background: #fee;
+            color: var(--rojo);
+            border-color: var(--rojo);
+            text-decoration: none;
+        }
+        .btn-sm { font-size: 0.8rem; padding: 0.35rem 0.85rem; }
+
+        /* Grupo de botones */
+        .btn-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        /* ── Compartir ─────────────────────────────────────────── */
+        .compartir {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.75rem;
+        }
+        .btn-compartir {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.35rem 0.8rem;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            transition: opacity var(--transicion);
+            text-decoration: none;
+        }
+        .btn-compartir:hover { opacity: 0.85; text-decoration: none; }
+        .btn-compartir--fb   { background: #1877F2; color: #fff; }
+        .btn-compartir--x    { background: #000;    color: #fff; }
+        .btn-compartir--wa   { background: #25D366; color: #fff; }
+        .btn-compartir--ig   { background: #E1306C; color: #fff; }
+
+        /* ── Formularios ───────────────────────────────────────── */
+        .form-card {
+            background: var(--blanco);
+            border: 1px solid var(--gris-borde);
+            border-radius: var(--radio);
+            padding: 2rem;
+            box-shadow: var(--sombra);
+            max-width: 560px;
+            margin: 0 auto;
+        }
+        .form-card h1 { margin-bottom: 1.5rem; }
+
+        /* Estilo para los campos generados por Django {{ form.as_p }} */
+        .form-card p { margin-bottom: 1rem; }
+        .form-card label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gris-oscuro);
+            margin-bottom: 0.3rem;
+        }
+        .form-card input[type="text"],
+        .form-card input[type="email"],
+        .form-card input[type="password"],
+        .form-card input[type="date"],
+        .form-card input[type="tel"],
+        .form-card select,
+        .form-card textarea {
+            width: 100%;
+            padding: 0.55rem 0.75rem;
+            border: 1.5px solid var(--gris-borde);
+            border-radius: var(--radio);
+            font-family: var(--fuente-cuerpo);
+            font-size: 0.95rem;
+            color: var(--gris-oscuro);
+            background: var(--blanco);
+            transition: border-color var(--transicion), box-shadow var(--transicion);
+            appearance: auto;
+        }
+        .form-card input:focus,
+        .form-card select:focus,
+        .form-card textarea:focus {
+            outline: none;
+            border-color: var(--rojo);
+            box-shadow: 0 0 0 3px rgba(184, 42, 42, 0.12);
+        }
+        .form-card textarea { min-height: 100px; resize: vertical; }
+        .form-card input[type="checkbox"] {
+            width: auto;
+            margin-right: 0.4rem;
+            accent-color: var(--rojo);
+        }
+        /* Checkbox inline con su label */
+        .form-card p:has(input[type="checkbox"]) label {
+            display: inline;
+            font-weight: 400;
+        }
+        .form-card .btn { width: 100%; text-align: center; margin-top: 0.5rem; }
+        .form-footer {
+            text-align: center;
+            margin-top: 1.25rem;
+            font-size: 0.9rem;
+            color: var(--gris-medio);
+        }
+
+        /* Errores de formulario */
+        .errorlist {
+            list-style: none;
+            color: var(--rojo);
+            font-size: 0.82rem;
+            margin-top: 0.25rem;
+        }
+
+        /* ── Perfil ────────────────────────────────────────────── */
+        .perfil-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        .perfil-datos { display: flex; flex-direction: column; gap: 0.5rem; }
+        .perfil-dato {
+            display: flex;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            align-items: baseline;
+        }
+        .perfil-dato strong {
+            color: var(--gris-oscuro);
+            min-width: 130px;
+            font-weight: 600;
+        }
+        .perfil-dato span { color: var(--gris-medio); }
+
+        /* ── Estado vacío ──────────────────────────────────────── */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--gris-medio);
+        }
+        .empty-state__icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+        .empty-state p { margin-bottom: 1rem; }
+
+        /* ── Inicio: secciones ─────────────────────────────────── */
+        .inicio-hero {
+            background: var(--blanco);
+            border: 1px solid var(--gris-borde);
+            border-left: 5px solid var(--rojo);
+            border-radius: var(--radio);
+            padding: 2rem;
+            box-shadow: var(--sombra);
+            margin-bottom: 1.5rem;
+        }
+        .inicio-hero h1 { margin-bottom: 0.75rem; }
+        .inicio-hero p { font-size: 1.05rem; margin-bottom: 1.25rem; }
+
+        .secciones-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        /* ── Responsive ────────────────────────────────────────── */
+        @media (min-width: 640px) {
+            .secciones-grid { grid-template-columns: 1fr 1fr; }
+            .perfil-grid { grid-template-columns: 1fr 1fr; }
+        }
+        
+        .mapas-grid {
+             display: grid;
+             grid-template-columns: 1fr;
+             gap: 1.25rem;
+             margin-top: 1rem;
+        }
+        @media (min-width: 640px) {
+             .mapas-grid { grid-template-columns: 1fr 1fr; }
+        }
+        .mapa-item h3 { margin-bottom: 0.15rem; }
+
+        /* ── Información: tarjetas ─────────────────────────────── */
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+@media (min-width: 640px) {
+    .info-grid { grid-template-columns: 1fr 1fr; }
+}
+.info-card {
+    border-radius: var(--radio);
+    padding: 1.5rem;
+}
+.info-card__header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.5rem;
+}
+.info-card__header i { font-size: 1.3rem; }
+.info-card__header h2 { margin-bottom: 0; }
+
+.info-card--claro {
+    background: var(--blanco);
+    border: 1px solid var(--gris-borde);
+    border-left: 4px solid var(--rojo);
+}
+.info-card--claro i { color: var(--rojo); }
+
+.info-card--gris {
+    background: #EFEFEC;
+    border-left: 4px solid var(--gris-oscuro);
+}
+.info-card--gris i { color: var(--gris-oscuro); }
+
+.info-card--rojo {
+    background: var(--rojo-claro);
+    border-left: 4px solid var(--rojo);
+}
+.info-card--rojo i { color: var(--rojo-oscuro); }
+
+.info-card--oscuro {
+    background: var(--gris-oscuro);
+    border-left: 4px solid var(--rojo);
+    color: var(--blanco);
+}
+.info-card--oscuro i { color: var(--blanco); }
+.info-card--oscuro h2 { color: var(--blanco); }
+.info-card--oscuro p { color: #ccc; }
+
+.info-card--neutro {
+    background: var(--blanco);
+    border: 1px solid var(--gris-borde);
+}
+.info-card--neutro i { color: var(--rojo); }
+
+.lista-bullets, .lista-numerada {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+}
+.lista-bullets li, .lista-numerada li {
+    position: relative;
+    padding-left: 1.6rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+.lista-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.5em;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--rojo);
+}
+.lista-numerada { counter-reset: paso; }
+.lista-numerada li { counter-increment: paso; }
+.lista-numerada li::before {
+    content: counter(paso);
+    position: absolute;
+    left: 0; top: 0;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--rojo);
+    color: var(--blanco);
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.info-card--oscuro .lista-bullets li::before,
+.info-card--oscuro .lista-numerada li::before {
+    background: var(--blanco);
+    color: var(--gris-oscuro);
+}
+
+.lista-mitos { display: flex; flex-direction: column; gap: 0.75rem; }
+.mito-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    border-left: 2px solid var(--rojo);
+    padding-left: 0.75rem;
+}
+.mito-afirmacion {
+    font-style: italic;
+    color: #ddd;
+    font-size: 0.9rem;
+}
+.mito-respuesta {
+    color: var(--blanco);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+        @media (max-width: 639px) {
+            .navbar__toggle { display: flex; }
+            .navbar__links {
+                display: none;
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                background: var(--blanco);
+                border-bottom: 3px solid var(--rojo);
+                flex-direction: column;
+                align-items: stretch;
+                padding: 0.75rem 1.25rem 1rem;
+                gap: 0.25rem;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            }
+            .navbar__links.open { display: flex; }
+            .navbar__links a {
+                padding: 0.6rem 0.75rem;
+                border-radius: var(--radio);
+            }
+            .navbar__links .btn-nav { text-align: center; }
+            .form-card { padding: 1.25rem; }
+            .card__header { flex-direction: column; gap: 0.5rem; }
+        }
+
+        @media (min-width: 768px) {
+            .perfil-dato strong { min-width: 150px; }
+        }
+        /* ── Mensajes ──────────────────────────────────────────── */
+.mensajes {
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.mensaje {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radio);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+.mensaje button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.85rem;
+    opacity: 0.6;
+    padding: 0 0.25rem;
+}
+.mensaje button:hover { opacity: 1; }
+.mensaje--success { background: #E8F5E9; color: #2E7D32; border: 1px solid #C8E6C9; }
+.mensaje--error   { background: #FFEBEE; color: #C62828; border: 1px solid #FFCDD2; }
+.mensaje--warning { background: #FFF8E1; color: #F57F17; border: 1px solid #FFE082; }
+.mensaje--info    { background: #E3F2FD; color: #1565C0; border: 1px solid #BBDEFB; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar__inner">
+            <a href="/" class="navbar__logo">DonaSangreHOY</a>
+
+            <button class="navbar__toggle" aria-label="Menú" onclick="this.classList.toggle('open'); document.getElementById('nav-links').classList.toggle('open')">
+                <span></span><span></span><span></span>
+            </button>
+
+            <ul class="navbar__links" id="nav-links">
+                <li><a href="/">Inicio</a></li>
+                <li><a href="/busquedas/">Búsquedas activas</a></li>
+                <li><a href="/informacion/">Información</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="/busquedas/nueva/">+ Nueva búsqueda</a></li>
+                    <li><a href="/perfil/">Mi perfil</a></li>
+                    {% if user.is_staff %}
+                        <li><a href="{% url 'panel_estadisticas' %}">Estadísticas</a></li>
+                        <li><a href="{% url 'panel_administracion' %}">Administración</a></li>
+                    {% endif %}
+                    <li><a href="/logout/" class="btn-nav">Cerrar sesión</a></li>
+                {% else %}
+                    <li><a href="/login/">Iniciar sesión</a></li>
+                    <li><a href="/registro/" class="btn-nav">Registrarse</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        {% if messages %}
+    <div class="mensajes">
+        {% for message in messages %}
+        <div class="mensaje mensaje--{{ message.tags }}">
+            {{ message }}
+            <button onclick="this.parentElement.remove()">✕</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+    </main>
+
+    <footer>
+        <p><strong>DonaSangreHOY</strong> · Rafaela, Santa Fe · Cada donación salva hasta 4 vidas</p>
+    </footer>
+
+</body>
+</html>

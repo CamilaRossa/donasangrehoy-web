@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Nueva búsqueda - DonaSangreHOY{% endblock %}
+
+{% block content %}
+<div class="form-card" style="max-width:680px;">
+    <h1>Publicar búsqueda de sangre</h1>
+    <p style="margin-bottom:1.5rem; font-size:0.95rem;">
+        Completá los datos para que los donantes puedan encontrarte.
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primario">Publicar búsqueda</button>
+    </form>
+
+    <div class="form-footer">
+        <a href="/perfil/" class="btn btn-peligro btn-sm">Cancelar</a>
+    </div>
+</div>
+{% endblock %}

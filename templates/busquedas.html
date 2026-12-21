@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block title %}Búsquedas activas - DonaSangreHOY{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Búsquedas activas</h1>
+    <p>Personas que necesitan donantes de sangre en este momento.</p>
+</div>
+
+<!-- filtros -->
+<form method="get" class="card" style="margin-bottom:1.5rem;">
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; align-items:end;">
+        <div>
+            <label style="display:block; font-size:0.875rem; font-weight:600; margin-bottom:0.3rem;">Grupo sanguíneo</label>
+            <select name="grupo" style="width:100%; padding:0.55rem 0.75rem; border:1.5px solid var(--gris-borde); border-radius:var(--radio); font-family:var(--fuente-cuerpo); font-size:0.95rem;">
+                <option value="">Todos</option>
+                {% for valor, etiqueta in grupos %}
+                <option value="{{ valor }}" {% if grupo_seleccionado == valor %}selected{% endif %}>{{ etiqueta }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label style="display:block; font-size:0.875rem; font-weight:600; margin-bottom:0.3rem;">Localidad</label>
+            <input type="text" name="localidad" value="{{ localidad_ingresada }}" placeholder="Ej: Rafaela"
+                style="width:100%; padding:0.55rem 0.75rem; border:1.5px solid var(--gris-borde); border-radius:var(--radio); font-family:var(--fuente-cuerpo); font-size:0.95rem;">
+        </div>
+        <div>
+            <label style="display:block; font-size:0.875rem; font-weight:600; margin-bottom:0.3rem;">Ordenar por</label>
+            <select name="orden" style="width:100%; padding:0.55rem 0.75rem; border:1.5px solid var(--gris-borde); border-radius:var(--radio); font-family:var(--fuente-cuerpo); font-size:0.95rem;">
+                <option value="-fecha_publicacion" {% if orden_seleccionado == '-fecha_publicacion' %}selected{% endif %}>Más nuevo primero</option>
+                <option value="fecha_publicacion" {% if orden_seleccionado == 'fecha_publicacion' %}selected{% endif %}>Más antiguo primero</option>
+            </select>
+        </div>
+    </div>
+    <div style="margin-top:1rem; display:flex; gap:0.5rem;">
+        <button type="submit" class="btn btn-primario btn-sm">Filtrar</button>
+        <a href="/busquedas/" class="btn btn-secundario btn-sm">Limpiar filtros</a>
+    </div>
+</form>
+
+{% if busquedas %}
+    {% for busqueda in busquedas %}
+    <div class="card">
+        <div class="card__header">
+            <div>
+                <h2>{{ busqueda.titulo }}</h2>
+                <p style="margin:0; font-size:0.85rem; color:#888;">
+                    Publicado el {{ busqueda.fecha_publicacion|date:"d/m/Y" }}
+                </p>
+            </div>
+            <span class="badge-grupo">{{ busqueda.grupo_sanguineo }}</span>
+        </div>
+
+        <div class="card__body">
+            <!--<p><strong>Paciente:</strong> {{ busqueda.nombre_paciente }}</p>-->
+            <p><strong>Hospital:</strong> {{ busqueda.hospital }}</p>
+            {% if busqueda.localidad %}
+                <p><strong>Localidad:</strong> {{ busqueda.localidad }}</p>
+            {% endif %}
+            {% if busqueda.fecha_limite %}
+                <p><strong>Fecha límite:</strong> {{ busqueda.fecha_limite|date:"d/m/Y" }}</p>
+            {% endif %}
+            {% if busqueda.mensaje %}
+                <p><strong>Mensaje:</strong> {{ busqueda.mensaje }}</p>
+            {% endif %}
+            <!--{% if busqueda.contacto_visible and busqueda.usuario.email %}
+                <p><strong>Contacto:</strong>
+                    <a href="mailto:{{ busqueda.usuario.email }}">{{ busqueda.usuario.email }}</a>
+                </p>
+            {% endif %}-->
+        </div>
+
+        <div class="card__footer">
+            <div class="btn-group" style="margin-bottom:0.75rem;">
+                <a href="/busquedas/{{ busqueda.id }}/" class="btn btn-secundario btn-sm">Ver detalle</a>
+            </div>
+            {% if user.is_authenticated and busqueda.usuario == user %}
+                <div style="margin-bottom:0.75rem;">
+                 <a href="/busquedas/{{ busqueda.id }}/editar/" class="btn btn-primario btn-sm">Editar mi búsqueda</a>
+                </div>
+            {% endif %}
+            <p style="font-size:0.82rem; color:#888; margin-bottom:0.5rem;">Compartir esta búsqueda:</p>
+            <div class="compartir">
+                <a class="btn-compartir btn-compartir--fb"
+                   href="https://www.facebook.com/sharer/sharer.php?u=http://127.0.0.1:8000/busquedas/{{ busqueda.id }}/"
+                   target="_blank">📘 Facebook</a>
+                <a class="btn-compartir btn-compartir--x"
+                   href="https://twitter.com/intent/tweet?text=Se necesita sangre {{ busqueda.grupo_sanguineo }} en {{ busqueda.localidad|default:'Rafaela' }}. Doná en DonaSangreHOY&url=http://127.0.0.1:8000/busquedas/{{ busqueda.id }}/"
+                   target="_blank">𝕏 Twitter/X</a>
+                <a class="btn-compartir btn-compartir--wa"
+                   href="https://wa.me/?text=Se necesita sangre {{ busqueda.grupo_sanguineo }} en {{ busqueda.localidad|default:'Rafaela' }}. Mirá la búsqueda en DonaSangreHOY: http://127.0.0.1:8000/busquedas/{{ busqueda.id }}/"
+                   target="_blank">💬 WhatsApp</a>
+                <button class="btn-compartir btn-compartir--ig"
+                        onclick="copiarTexto(this)"
+                        data-texto="Se necesita sangre {{ busqueda.grupo_sanguineo }} en {{ busqueda.localidad|default:'Rafaela' }}. Mirá la búsqueda en DonaSangreHOY: http://127.0.0.1:8000/busquedas/{{ busqueda.id }}/">
+                   📷 Copiar para Instagram
+                </button>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+{% else %}
+    <div class="empty-state">
+        <div class="empty-state__icon">🩸</div>
+        <p>No hay búsquedas que coincidan con los filtros.</p>
+        <a href="/busquedas/" class="btn btn-secundario">Ver todas las búsquedas</a>
+    </div>
+{% endif %}
+
+<script>
+function copiarTexto(btn) {
+    var texto = btn.getAttribute('data-texto');
+    navigator.clipboard.writeText(texto).then(function() {
+        var original = btn.textContent;
+        btn.textContent = '✓ ¡Copiado!';
+        setTimeout(function() { btn.textContent = original; }, 2000);
+    });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="max-width: 700px; margin: 0 auto; padding: 2rem 1rem;">
+  <h1>Administración de contenido</h1>
+  <p>Gestioná el contenido del sitio.</p>
+  <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem;">
+    <a href="{% url 'editar_inicio' %}" class="btn btn-secundario">Editar página de Inicio</a>
+    <a href="{% url 'editar_informacion' %}" class="btn btn-secundario">Editar página de Información</a>
+    <a href="{% url 'gestionar_carrusel' %}" class="btn btn-secundario">Gestionar carrusel de imágenes</a>
+    <a href="{% url 'gestionar_puntos_donacion' %}" class="btn btn-secundario">Gestionar puntos de donación</a>
+  </div>
+</div>
+{% endblock %}

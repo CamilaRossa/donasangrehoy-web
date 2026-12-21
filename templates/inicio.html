@@ -1,0 +1,274 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - DonaSangreHOY{% endblock %}
+
+{% block content %}
+
+{% if imagenes %}
+<div class="carrusel" id="carrusel">
+    <div class="carrusel__track" id="carrusel-track">
+        {% for imagen in imagenes %}
+<div class="carrusel__slide">
+    {% if imagen.url_youtube %}
+        <div class="carrusel__video" data-video-id="{{ imagen.get_youtube_id }}">
+            <img src="https://img.youtube.com/vi/{{ imagen.get_youtube_id }}/hqdefault.jpg" alt="{{ imagen.titulo }}">
+            <button class="carrusel__play" aria-label="Reproducir video" onclick="reproducirVideo(this)">
+                <svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#212121" fill-opacity="0.8"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+            </button>
+        </div>
+    {% elif imagen.imagen %}
+        <img src="{{ imagen.imagen.url }}" alt="{{ imagen.titulo }}">
+    {% endif %}
+</div>
+{% endfor %}
+    </div>
+
+    {% if imagenes|length > 1 %}
+    <button class="carrusel__btn carrusel__btn--prev" onclick="moverCarrusel(-1)">&#8592;</button>
+    <button class="carrusel__btn carrusel__btn--next" onclick="moverCarrusel(1)">&#8594;</button>
+    <div class="carrusel__dots" id="carrusel-dots">
+        {% for imagen in imagenes %}
+        <button class="carrusel__dot {% if forloop.first %}active{% endif %}" onclick="irASlide({{ forloop.counter0 }})"></button>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endif %}
+
+<div class="inicio-hero">
+    <h1>{{ contenido.titulo_principal }}</h1>
+    <p>{{ contenido.descripcion_principal }}</p>
+    <div class="btn-group">
+        <a href="/busquedas/" class="btn btn-primario">Ver búsquedas activas</a>
+    {% if user.is_authenticated %}
+        <a href="/busquedas/nueva/" class="btn btn-secundario">Publicar búsqueda</a>
+    {% else %}
+        <a href="/registro/" class="btn btn-secundario">Registrarme como donante</a>
+    {% endif %}
+    </div>
+</div>
+
+<div class="secciones-grid">
+    <div class="card">
+        <h2>{{ contenido.titulo_seccion1 }}</h2>
+        <div class="texto-expandible" data-texto>
+            <p>{{ contenido.texto_seccion1 }}</p>
+        </div>
+        <button class="btn-ver-mas" data-toggle style="display:none;">Ver más</button>
+    </div>
+    <div class="card">
+        <h2>{{ contenido.titulo_seccion2 }}</h2>
+        <div class="texto-expandible" data-texto>
+            <p>{{ contenido.texto_seccion2 }}</p>
+        </div>
+        <button class="btn-ver-mas" data-toggle style="display:none;">Ver más</button>
+    </div>
+</div>
+
+<style>
+.carrusel {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radio);
+    margin-bottom: 1.5rem;
+    box-shadow: var(--sombra);
+    background: #000;
+    max-height: 420px;
+}
+.carrusel__track {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+.carrusel__slide {
+    min-width: 100%;
+    position: relative;
+}
+.carrusel__slide img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+    opacity: 0.85;
+}
+.carrusel__caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.65));
+    color: #fff;
+    padding: 2rem 1.5rem 1.25rem;
+}
+.carrusel__caption h2 {
+    color: #fff;
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    margin-bottom: 0.25rem;
+}
+.carrusel__caption p {
+    color: rgba(255,255,255,0.85);
+    margin: 0;
+    font-size: 0.95rem;
+}
+.carrusel__btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.85);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background var(--transicion);
+    z-index: 10;
+}
+.carrusel__btn:hover { background: #fff; }
+.carrusel__btn--prev { left: 1rem; }
+.carrusel__btn--next { right: 1rem; }
+.carrusel__dots {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.4rem;
+    z-index: 10;
+}
+.carrusel__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+    padding: 0;
+    transition: background var(--transicion);
+}
+.carrusel__dot.active { background: #fff; }
+
+@media (max-width: 639px) {
+    .carrusel__slide img { height: 220px; }
+    .carrusel { max-height: 220px; }
+}
+
+.texto-expandible {
+    max-height: 6.5em;
+    overflow: hidden;
+    position: relative;
+    transition: max-height 0.3s ease;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+.texto-expandible.truncado::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2rem;
+    background: linear-gradient(transparent, #fff);
+}
+.texto-expandible.expandido {
+    max-height: 1000px;
+}
+.btn-ver-mas {
+    background: none;
+    border: none;
+    color: var(--rojo);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.4rem 0 0;
+    font-size: 0.9rem;
+}
+.btn-ver-mas:hover { text-decoration: underline; }
+
+.carrusel__video {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+}
+.carrusel__video img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    opacity: 0.85;
+}
+.carrusel__play {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.15s ease;
+}
+.carrusel__play:hover { transform: translate(-50%, -50%) scale(1.1); }
+.carrusel__video iframe {
+    width: 100%;
+    height: 420px;
+    border: none;
+    display: block;
+}
+@media (max-width: 639px) {
+    .carrusel__video img, .carrusel__video iframe { height: 220px; }
+}
+
+</style>
+
+<script>
+let slideActual = 0;
+const track = document.getElementById('carrusel-track');
+const dots = document.querySelectorAll('.carrusel__dot');
+const total = {{ imagenes|length }};
+let intervalo = setInterval(() => moverCarrusel(1), 5000);
+
+function irASlide(n) {
+    slideActual = n;
+    track.style.transform = `translateX(-${slideActual * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle('active', i === slideActual));
+    reiniciarIntervalo();
+}
+
+function moverCarrusel(dir) {
+    slideActual = (slideActual + dir + total) % total;
+    irASlide(slideActual);
+}
+
+function reiniciarIntervalo() {
+    clearInterval(intervalo);
+    intervalo = setInterval(() => moverCarrusel(1), 5000);
+}
+
+function reproducirVideo(boton) {
+    clearInterval(intervalo);
+    const contenedor = boton.closest('.carrusel__video');
+    const videoId = contenedor.dataset.videoId;
+    const origen = encodeURIComponent(window.location.origin);
+    contenedor.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}?autoplay=1&origin=${origen}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.secciones-grid .card').forEach(card => {
+        const texto = card.querySelector('[data-texto]');
+        const boton = card.querySelector('[data-toggle]');
+        if (!texto || !boton) return;
+
+        if (texto.scrollHeight > texto.clientHeight + 5) {
+            texto.classList.add('truncado');
+            boton.style.display = 'inline-block';
+        }
+
+        boton.addEventListener('click', () => {
+            const expandiendo = !texto.classList.contains('expandido');
+            texto.classList.toggle('expandido', expandiendo);
+            texto.classList.toggle('truncado', !expandiendo);
+            boton.textContent = expandiendo ? 'Ver menos' : 'Ver más';
+        });
+    });
+});
+
+</script>
+
+{% endblock %}

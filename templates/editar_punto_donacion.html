@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-card">
+  <h1>{% if punto %}Editar punto de donación{% else %}Agregar punto de donación{% endif %}</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primario">Guardar</button>
+  </form>
+</div>
+{% endblock %}

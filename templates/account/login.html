@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Iniciar sesión - DonaSangreHOY{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>Iniciar sesión</h1>
+    <p style="margin-bottom:1.5rem; font-size:0.95rem;">Bienvenido/a de nuevo.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primario">Ingresar</button>
+    </form>
+
+    <div style="margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--gris-borde); text-align:center;">
+        <p style="font-size:0.85rem; color:#888; margin-bottom:0.75rem;">O ingresá con</p>
+        <a href="{% url 'google_login' %}" class="btn btn-secundario" style="display:flex; align-items:center; justify-content:center; gap:0.5rem; max-width:280px; margin:0 auto;">
+            <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.2l6.7-6.7C35.7 2.5 30.2 0 24 0 14.6 0 6.6 5.5 2.7 13.5l7.8 6C12.4 13.2 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 6.9-10 6.9-17z"/><path fill="#FBBC05" d="M10.5 28.5c-.5-1.5-.8-3-.8-4.5s.3-3 .8-4.5l-7.8-6C1 16.5 0 20.1 0 24s1 7.5 2.7 10.5l7.8-6z"/><path fill="#34A853" d="M24 48c6.2 0 11.4-2 15.2-5.5l-7.5-5.8c-2 1.4-4.6 2.2-7.7 2.2-6.2 0-11.5-4.2-13.4-9.9l-7.8 6C6.6 42.5 14.6 48 24 48z"/></svg>
+            Continuar con Google
+        </a>
+    </div>
+
+    <div class="form-footer">
+        ¿No tenés cuenta? <a href="/registro/">Registrate</a>
+    </div>
+</div>
+{% endblock %}

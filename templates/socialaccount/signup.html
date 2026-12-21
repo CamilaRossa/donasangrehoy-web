@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Completar registro - DonaSangreHOY{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>Completar registro</h1>
+    <p style="margin-bottom:1.5rem; font-size:0.95rem;">
+        Estás a punto de ingresar con tu cuenta de Google. Revisá los datos y confirmá.
+    </p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primario">Confirmar</button>
+    </form>
+    <div class="form-footer">
+        <a href="/login/">Cancelar</a>
+    </div>
+</div>
+{% endblock %}

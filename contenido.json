@@ -1,0 +1,56 @@
+[
+{
+  "model": "busquedas.contenidoinicio",
+  "pk": 1,
+  "fields": {
+    "titulo_principal": "Bienvenido a DonaSangreHOY",
+    "descripcion_principal": "Plataforma para centralizar búsquedas de donantes de sangre en Rafaela y la zona.",
+    "titulo_seccion1": "¿Por qué donar sangre?",
+    "texto_seccion1": "Donar sangre es un acto solidario que puede salvar vidas. Una sola donación puede ayudar a hasta 3 personas.",
+    "titulo_seccion2": "¿Cómo funciona?",
+    "texto_seccion2": "Registrate como donante, recibí notificaciones cuando alguien necesite tu tipo de sangre, y publicá búsquedas cuando las necesites."
+  }
+},
+{
+  "model": "busquedas.contenidoinformacion",
+  "pk": 1,
+  "fields": {
+    "titulo_requisitos": "Requisitos para donar",
+    "texto_requisitos": "- Tener entre 18 y 65 años\r\n- Pesar más de 50 kg\r\n- Estar en buen estado de salud general\r\n- No haber donado en los últimos 3 meses (hombres) o 4 meses (mujeres)\r\n- No estar en ayunas",
+    "titulo_proceso": "¿Cómo es el proceso?",
+    "texto_proceso": "1. Registrarte con tu DNI\r\n\r\n2. Completar un cuestionario de salud\r\n\r\n3. Control médico rápido (presión arterial y hemoglobina)\r\n\r\n4. La extracción dura entre 8 y 10 minutos\r\n\r\n5. Descanso y refrigerio",
+    "titulo_donde": "¿Dónde donar en Rafaela?",
+    "texto_donde": "Rafaela",
+    "titulo_importancia": "¿Por qué es importante?",
+    "texto_importancia": "La sangre no se puede fabricar artificialmente. Una sola donación puede salvar hasta 4 vidas. En Argentina se necesitan 5000 donaciones por día y solo el 1% de la población dona regularmente.",
+    "titulo_mitos": "Mitos y verdades",
+    "texto_mitos": "\"Donar duele\" → Falso, solo se siente un pequeño pinchazo al inicio.\r\n\"Me voy a debilitar\" → Falso, el cuerpo repone el volumen en 24 horas.\r\n\"Engordo o adelgazo\" → Falso, donar sangre no afecta el peso.\r\n\"Me puedo contagiar algo\" → Falso, se usan materiales descartables y estériles.",
+    "titulo_recursos": "Más información",
+    "texto_recursos": "",
+    "link1_texto": "Ministerio de Salud",
+    "link1_url": "https://www.argentina.gob.ar/salud/donarsangre",
+    "link2_texto": "INCUCAI",
+    "link2_url": "https://www.incucai.gov.ar/index.php/donacion-sangre"
+  }
+},
+{
+  "model": "busquedas.puntodonacion",
+  "pk": 1,
+  "fields": {
+    "nombre": "Hospital Jaime Ferre",
+    "direccion": "Lisandro de la Torre 737",
+    "orden": 0,
+    "activo": true
+  }
+},
+{
+  "model": "busquedas.puntodonacion",
+  "pk": 2,
+  "fields": {
+    "nombre": "Clínica de la ciudad",
+    "direccion": "San Martín 326",
+    "orden": 1,
+    "activo": true
+  }
+}
+]

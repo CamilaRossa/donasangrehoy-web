@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar perfil - DonaSangreHOY{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1>Editar perfil</h1>
+
+    <form id="form-perfil" method="post" onsubmit="return validarEnvio()">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="button" class="btn btn-primario" onclick="document.getElementById('modal-confirmar').style.display='flex'">Guardar cambios</button>
+    </form>
+
+    <div class="form-footer">
+        <a href="/perfil/" class="btn btn-peligro btn-sm">Cancelar</a>
+    </div>
+</div>
+
+<!-- modal confirmar -->
+<div id="modal-confirmar" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:999; align-items:center; justify-content:center;">
+    <div class="card" style="max-width:400px; width:90%; text-align:center;">
+        <p style="font-size:1rem; margin-bottom:1.25rem;">¿Realmente quieres guardar los cambios en tu perfil?</p>
+        <div class="btn-group" style="justify-content:center;">
+            <button type="button" class="btn btn-peligro" onclick="document.getElementById('modal-confirmar').style.display='none'">Cancelar</button>
+            <button type="button" class="btn btn-primario" onclick="confirmado=true; document.getElementById('form-perfil').submit()">Confirmar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+var confirmado = false;
+
+function validarEnvio() {
+    if (confirmado) return true;
+    document.getElementById('modal-confirmar').style.display = 'flex';
+    return false;
+}
+</script>
+{% endblock %}

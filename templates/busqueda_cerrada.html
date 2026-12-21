@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Búsqueda cerrada - DonaSangreHOY{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 560px; margin: 2rem auto; text-align: center;">
+    <div style="font-size: 2.5rem; margin-bottom: 0.75rem;">🩸</div>
+    <h1 style="margin-bottom: 0.75rem;">Esta búsqueda ya no está disponible</h1>
+    <p style="margin-bottom: 1.5rem;">
+        La búsqueda de donantes a la que intentás acceder ya fue cerrada.
+        ¡Gracias por tu interés en donar! Todavía hay otras personas que necesitan ayuda.
+    </p>
+    <div class="btn-group" style="justify-content: center;">
+        <a href="/busquedas/" class="btn btn-primario">Ver búsquedas activas</a>
+    </div>
+</div>
+{% endblock %}

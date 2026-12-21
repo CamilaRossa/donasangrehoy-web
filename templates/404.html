@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Página no encontrada - DonaSangreHOY{% endblock %}
+
+{% block content %}
+<div class="empty-state" style="padding: 4rem 1rem;">
+    <div class="empty-state__icon">🩸</div>
+    <h1 style="margin-bottom: 0.5rem;">Página no encontrada</h1>
+    <p>La página que buscás no existe o fue movida.</p>
+    <div class="btn-group" style="justify-content: center; margin-top: 1rem;">
+        <a href="/" class="btn btn-primario">Ir al inicio</a>
+        <a href="/busquedas/" class="btn btn-secundario">Ver búsquedas activas</a>
+    </div>
+</div>
+{% endblock %}

@@ -5,12 +5,18 @@ Web platform that connects blood donation requests with compatible donors in Raf
 When a request is published, the system finds registered donors with a compatible blood type and notifies them by email. I built it as the final project for my Computer Engineering degree. The interface is in Spanish.
 
 ## Screenshots
-
 | Home | Donation request | Statistics panel |
 |---|---|---|
 | ![Home page](docs/screenshots/home.png) | ![Donation request](docs/screenshots/request.png) | ![Statistics panel](docs/screenshots/statistics.png) |
 
-*All data shown is fictional.*
+<details>
+<summary>More screenshots</summary>
+
+![Home page, second view](docs/screenshots/home-2.png)
+![Donation request, second view](docs/screenshots/request-2.png)
+![Statistics panel, second view](docs/screenshots/statistics-2.png)
+
+</details>
 
 ## Features
 

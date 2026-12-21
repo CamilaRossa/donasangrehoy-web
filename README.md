@@ -5,6 +5,7 @@ Web platform that connects blood donation requests with compatible donors in Raf
 When a request is published, the system finds registered donors with a compatible blood type and notifies them by email. I built it as the final project for my Computer Engineering degree. The interface is in Spanish.
 
 ## Screenshots
+
 | Home | Donation request | Statistics panel |
 |---|---|---|
 | ![Home page](docs/screenshots/home.png) | ![Donation request](docs/screenshots/request.png) | ![Statistics panel](docs/screenshots/statistics.png) |
@@ -23,7 +24,7 @@ When a request is published, the system finds registered donors with a compatibl
 - Publish, edit and close blood donation requests
 - Email notifications to compatible donors
 - Reminders for past donors through a management command
-- Sign-up and login with email or Google
+- Sign-up and login with username and password, or with Google
 - Statistics panel for staff
 - Admin panel to manage site content and donation centers
 
@@ -34,20 +35,25 @@ When a request is published, the system finds registered donors with a compatibl
 - **Authentication:** django-allauth (Google OAuth)
 - **Email:** SendGrid
 - **Static files:** WhiteNoise
+- **Uploaded images:** Cloudinary
 
 ## Technical decisions
 
 ### Blood type compatibility
 
-TODO
+Matching only the exact blood type would leave out people who can donate. For example, an A+ patient can also receive A-, O+ and O- blood. A dictionary maps each requested type to its compatible donor types, and the donor query uses that list.
+
+The statistics panel uses the same dictionary to calculate shortages, so the numbers follow the same rules as the notifications. Donors who gave blood in the last 90 days are excluded in both cases.
 
 ### Avoiding duplicate notifications
 
-TODO
+Editing a request should not email the same people again. When the blood type changes, the system compares the old and new compatible types and notifies only the types that were not covered before.
+
+Known limitation: the app infers who was notified from the previous blood type, because it does not store each email sent. The next step would be a notification log per donor and request.
 
 ### Changing the scope because of regulation
 
-TODO
+During development, new regulation prevented publishing requests linked to a specific patient. I removed the patient name and the visible contact details from the data model, and changed the focus from individual requests to calls to donate at a medical institution.
 
 ## Run it locally
 
@@ -82,7 +88,7 @@ python manage.py runserver
 
 The site will be available at `http://127.0.0.1:8000`.
 
-Emails are only sent if `SENDGRID_API_KEY` and `EMAIL_FROM` are set. Google login requires your own OAuth credentials.
+Emails are only sent if `SENDGRID_API_KEY` and `EMAIL_FROM` are set. Google login requires your own OAuth credentials, and uploading images requires a Cloudinary account (`CLOUDINARY_URL`).
 
 ## Tests
 
